@@ -1,0 +1,35 @@
+# MR PRO FIXER - FOXY CLOUD ADB (Unified cPanel + GitHub/Railway Root)
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS on live domain
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP_HOST} !^localhost
+    RewriteCond %{HTTP_HOST} !^127\.0\.0\.1
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Forward Authorization header to PHP on cPanel CGI/FastCGI
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Block direct web access to private folders & Railway/repo files
+    RewriteRule ^(config|src|database|storage|views|railway-backend|android-agent|vps-gateway|tests|docs)/ - [F,L]
+    RewriteRule ^(\.|Dockerfile$|railway\.json$|package\.json$|cron\.php$|README\.md$) - [F,L]
+
+    # Route public traffic into public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "\.(env|sql|sqlite|lock|log|ini|bak|sh|json)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

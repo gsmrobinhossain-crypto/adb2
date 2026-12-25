@@ -1,0 +1,14 @@
+{
+  "name": "mr-pro-fixer-foxy-cloud-adb",
+  "version": "1.2.0",
+  "description": "MR PRO FIXER - FOXY CLOUD ADB unified cPanel + Railway repository",
+  "main": "railway-backend/src/index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node railway-backend/src/index.js",
+    "test": "node tests/test_railway_backend.js"
+  },
+  "license": "Proprietary"
+}

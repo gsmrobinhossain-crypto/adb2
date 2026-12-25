@@ -1,0 +1,11 @@
+# If your cPanel subdomain document root points to the cpanel-web/ folder directly
+# instead of cpanel-web/public/, place this .htaccess in cpanel-web/ to safely
+# forward traffic into public/ while denying direct access to src/config/storage/database.
+
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|src|database|storage|views)/ - [F,L]
+    RewriteRule ^\.env - [F,L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
